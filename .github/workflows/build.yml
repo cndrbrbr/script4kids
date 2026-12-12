@@ -2,7 +2,7 @@ name: Build JSMN
 
 # Branch pushes and PRs build both jars as workflow artifacts.
 # Each Minecraft version gets its own GitHub Release, triggered by a tag of the
-# form v<version>-mc<minecraft>, e.g. v1.1.0-mc1.21.11 or v1.1.0-mc26.3.
+# form v<version>-mc<minecraft>, e.g. v1.1.0-mc1.21.11, v1.1.0-mc26.3 or v1.1.0-mc26.4.
 # Such a tag builds and publishes only the jar for that Minecraft version.
 
 on:
@@ -37,7 +37,7 @@ jobs:
             echo "versions=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
             echo "mc=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
           else
-            echo "versions=1.21.11 26.3" >> "$GITHUB_OUTPUT"
+            echo "versions=1.21.11 26.3 26.4" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build
@@ -47,6 +47,7 @@ jobs:
             case "$mc" in
               1.21.11) profile="" ;;
               26.3)    profile="-P mc-26.3" ;;
+              26.4)    profile="-P mc-26.4" ;;
               *) echo "Unknown Minecraft version: $mc"; exit 1 ;;
             esac
             mvn -B clean package -DskipTests $profile
