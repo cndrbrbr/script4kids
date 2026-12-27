@@ -1,5 +1,48 @@
 # Changes
 
+## 2026-12-27 — v1.2.0
+
+### Added: script parameters
+
+**`RunScriptCommand.java`**, **`ScriptManager.java`**
+- Everything after the script name in `/runscript` reaches the script as the
+  JavaScript array `args`, e.g. `/runscript tower 20 GLASS` gives
+  `args = ["20", "GLASS"]`. Scripts that ignore `args` work as before.
+
+### Added: `drone.sign(line1, ..., line4)`
+
+**`DroneAPI.java`**
+- Hangs a wall sign with up to four lines of text on the block in front of
+  the drone, text facing the drone.
+
+### Added: `scripts/twintowerXL.js`
+
+- The big twin tower after the WTC 1 floor plans, at 1.5 blocks = 1 metre:
+  six basements (shops, loading dock, three parking decks, storage), lobby
+  with reception desk, gallery round the hall and a floor directory on
+  signs, office floors, sky lobbies, mechanical floors, the restaurant
+  "Windows on the World", and an observation deck or an antenna on the
+  roof (`/runscript twintowerXL true|false`).
+- Working elevators: climbable vine columns for the local elevators, water
+  bubble columns and drop shafts for non-stop express elevators. A sign
+  above every elevator door says where it goes.
+- Clears the tower space top-down before building, so building twice on the
+  same spot leaves no loose items.
+- Documented in `scripts/twintowerXL.md`. `scripts/twintower.js` is
+  unchanged.
+
+**`HANDBUCH.txt`**
+- Script parameters, `drone.sign` and `twintowerXL.js`.
+
+Tested: plugin built for 26.4.1 and run on a Paper 26.4.1 test server;
+`args` and the sign-held bubble column checked
+there. Earlier versions of the tower were built on the test server; the
+final version was checked in a simulated world (stairs walkable from the
+lowest basement to the roof, no water leaks, every elevator column
+supported) but not yet built in game.
+
+---
+
 ## 2026-12-27
 
 ### Added: `drone.flowerMeadow(width, depth)`

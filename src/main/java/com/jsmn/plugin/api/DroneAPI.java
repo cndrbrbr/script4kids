@@ -151,6 +151,43 @@ public class DroneAPI {
     @HostAccess.Export public DroneAPI up()   { return up(1); }
     @HostAccess.Export public DroneAPI down() { return down(1); }
 
+    // ── Signs ─────────────────────────────────────────────────────────────────
+
+    /** Which way a wall sign faces: back towards where the drone came from. */
+    private static final org.bukkit.block.BlockFace[] BACK_FACES = {
+        org.bukkit.block.BlockFace.WEST,   // drone faces east
+        org.bukkit.block.BlockFace.NORTH,  // drone faces south
+        org.bukkit.block.BlockFace.EAST,   // drone faces west
+        org.bukkit.block.BlockFace.SOUTH,  // drone faces north
+    };
+
+    /**
+     * Put a wall sign with up to four lines of text at the drone position.
+     * The sign hangs on the block in front of the drone, text facing the drone.
+     */
+    @HostAccess.Export
+    public DroneAPI sign(String line1, String line2, String line3, String line4) {
+        org.bukkit.block.Block block = world.getBlockAt(x, y, z);
+        block.setType(Material.OAK_WALL_SIGN, false);
+        if (block.getBlockData() instanceof org.bukkit.block.data.type.WallSign data) {
+            data.setFacing(BACK_FACES[dir]);
+            block.setBlockData(data, false);
+        }
+        if (block.getState() instanceof org.bukkit.block.Sign sign) {
+            org.bukkit.block.sign.SignSide front = sign.getSide(org.bukkit.block.sign.Side.FRONT);
+            String[] lines = {line1, line2, line3, line4};
+            for (int i = 0; i < 4; i++) {
+                front.setLine(i, lines[i] == null ? "" : lines[i]);
+            }
+            sign.update(true, false);
+        }
+        return this;
+    }
+
+    @HostAccess.Export public DroneAPI sign(String l1)                       { return sign(l1, "", "", ""); }
+    @HostAccess.Export public DroneAPI sign(String l1, String l2)            { return sign(l1, l2, "", ""); }
+    @HostAccess.Export public DroneAPI sign(String l1, String l2, String l3) { return sign(l1, l2, l3, ""); }
+
     /** Convenience: single block box. */
     @HostAccess.Export
     public DroneAPI box(String material) {
