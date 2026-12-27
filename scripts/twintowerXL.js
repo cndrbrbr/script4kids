@@ -155,18 +155,33 @@ function Ebene(h) {
 //
 // Ebene E: { art, k, lobby, keller, boden (lowest level), oben (top storey) }
 
-function Tuer(tw, d, farbe, schilder) {
+// A door in the shaft wall at tw, with the coloured block above it and a
+// sign on that block, on the elevator lobby side, saying where it goes.
+function Tuer(tw, d, farbe, schilder, seite, text) {
     K(schilder ? "OAK_SIGN" : "AIR", tw, 1, d + 1, 1, 1, 2);
     K(schilder ? "OAK_SIGN" : "AIR", tw, 2, d + 1, 1, 1, 2);
     K(farbe, tw, 3, d + 1, 1, 1, 2);
+    if (!text || !drone.sign) return;
+    var vorTuer = (seite === "rechts") ? tw + 1 : tw - 1;    // lobby cell in front
+    Bei(KW + vorTuer, 3, KT + d + 1).turn(seite === "rechts" ? 3 : 1)
+        .sign(text[0], text[1], text[2], text[3]);
 }
+
+// Names of the express destinations for the signs
+function Zielname(k) {
+    if (k === AnzahlStockwerke - 1) return "ganz oben";
+    return { skylobby: "Sky Lobby", restaurant: "Restaurant", technik: "Technik", buero: "Büros" }[Art(k)];
+}
+var Unterste = (AnzahlKeller > 0) ? "UG " + AnzahlKeller : "EG";
+
 
 function Lokalschacht(w, d, seite, E, hoehe) {
     K0("GRAY_CONCRETE", w, 1, d, 4, hoehe, 4);
     if (!E.boden) K("TWISTING_VINES_PLANT", w + 1, 0, d + 1, 2, 1, 2);
     K("TWISTING_VINES_PLANT", w + 1, 1, d + 1, 2, hoehe, 2);
     if (E.oben || E.art !== "technik") {
-        Tuer(seite === "rechts" ? w + 3 : w, d, "YELLOW_CONCRETE", false);
+        Tuer(seite === "rechts" ? w + 3 : w, d, "YELLOW_CONCRETE", false, seite,
+             ["Lift gelb", Unterste + " bis", "Etage " + AnzahlStockwerke, "alle Etagen"]);
     }
 }
 
@@ -187,7 +202,9 @@ function Expressschacht(w, d, seite, richtung, ziel, E, hoehe) {
             K("WATER", w + 1, 1, d + 1, 2, 1, 2);     // landing pool
             K("AIR",   w + 1, 2, d + 1, 2, hoehe - 1, 2);
         }
-        Tuer(tw, d, farbe, true);
+        Tuer(tw, d, farbe, true, seite, (richtung === "hoch")
+            ? ["Express ↑", "nonstop nach", "Etage " + (ziel + 1), Zielname(ziel)]
+            : ["Express ↓", "Ankunft von", "Etage " + (ziel + 1), Zielname(ziel)]);
         return;
     }
     if (richtung === "hoch") {
@@ -196,7 +213,9 @@ function Expressschacht(w, d, seite, richtung, ziel, E, hoehe) {
     } else {
         K("AIR", w + 1, 0, d + 1, 2, hoehe + 1, 2);
     }
-    if (E.k === ziel) Tuer(tw, d, farbe, false);
+    if (E.k === ziel) Tuer(tw, d, farbe, false, seite, (richtung === "hoch")
+        ? ["Express", "Ankunft", "aus der Lobby", ""]
+        : ["Express ↓", "nonstop zur", "Lobby (EG)", "unten Wasser"]);
 }
 
 // An elevator bank: two columns of three shafts facing each other across

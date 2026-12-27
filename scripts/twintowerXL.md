@@ -129,7 +129,9 @@ Corridors, elevator lobbies, rooms and stairwells have glowstone lights.
 
 ## Elevators
 
-The colour above each door tells which kind it is.
+The colour above each door tells which kind it is, and a sign on that
+coloured block says where the elevator goes: "Lift gelb, UG 6 bis Etage 43",
+"Express ↑ nonstop nach Etage 16, Sky Lobby", "Express ↓ nonstop zur Lobby".
 
 ```mermaid
 flowchart LR

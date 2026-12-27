@@ -24,7 +24,8 @@
   "Windows on the World", and an observation deck or an antenna on the
   roof (`/runscript twintowerXL true|false`).
 - Working elevators: climbable vine columns for the local elevators, water
-  bubble columns and drop shafts for non-stop express elevators.
+  bubble columns and drop shafts for non-stop express elevators. A sign
+  above every elevator door says where it goes.
 - Clears the tower space top-down before building, so building twice on the
   same spot leaves no loose items.
 - Documented in `scripts/twintowerXL.md`. `scripts/twintower.js` is
