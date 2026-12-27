@@ -506,6 +506,17 @@ All drone methods return the drone itself, so you can chain calls together:
       Beispiel:
           drone.mountain("STONE", 60, 120);
 
+  drone.flowerMeadow(width, depth)
+
+      Pflanzt eine Wiese aus gemischten Blumen und kurzem Gras, width Bloecke
+      nach rechts und depth Bloecke nach vorne. Der Boden darunter wird zu
+      Grasblock. Bienen sammeln an den Blumen Pollen, Schafe fressen das Gras
+      und bekommen davon ihre Wolle zurueck. Jede Wiese wird anders gemischt.
+      Hoechstens 128 x 128 Bloecke.
+
+      Beispiel:
+          drone.flowerMeadow(20, 15);
+
 
       Examples:
           drone.box0("STONE_BRICKS", 5, 4, 5); // stone room, open top+bottom

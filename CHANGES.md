@@ -1,5 +1,36 @@
 # Changes
 
+## 2026-12-27
+
+### Added: `drone.flowerMeadow(width, depth)`
+
+**`DroneAPI.java`**
+- Plants a meadow of mixed flowers (about 60 %) and short grass, width
+  blocks to the right and depth blocks forward from the drone. The ground
+  below becomes grass block, so bees find flowers and sheep can eat grass
+  to regrow their wool. No wither rose. Capped at 128 × 128.
+- Flower and grass names are looked up at runtime (`SHORT_GRASS`, falling
+  back to `GRASS` on older versions).
+
+**`HANDBUCH.txt`**, **`scripts/blumenwiese.js`**
+- Documentation and an example script.
+
+### Added: build for Minecraft/Spigot 26.4.1
+
+**`pom.xml`**
+- New Maven profile `mc-26.4.1` (spigot-api `26.4.1-R0.1-SNAPSHOT`,
+  classifier `mc26.4.1`). `api-version` stays `26.4`, so the jar loads on
+  26.4 and 26.4.1.
+
+**`.github/workflows/build.yml`**
+- CI builds 26.4.1 as well; a tag `v<version>-mc26.4.1` publishes its own
+  release.
+
+Tested: builds for 1.21.11 (Java 21) and 26.4.1 (Java 25) compile. Not yet
+tested on a running server.
+
+---
+
 ## 2026-10-03 — v1.1.0
 
 ### Added: builds and releases for Spigot 1.21.11 and 26.3

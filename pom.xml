@@ -47,6 +47,15 @@
                 <mc.classifier>mc26.4</mc.classifier>
             </properties>
         </profile>
+        <!-- Minecraft/Spigot 26.4.1 (same build setup as 26.4; api-version stays 26.4) -->
+        <profile>
+            <id>mc-26.4.1</id>
+            <properties>
+                <spigot.version>26.4.1-R0.1-SNAPSHOT</spigot.version>
+                <plugin.api-version>26.4</plugin.api-version>
+                <mc.classifier>mc26.4.1</mc.classifier>
+            </properties>
+        </profile>
     </profiles>
 
     <repositories>
