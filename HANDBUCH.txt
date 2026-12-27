@@ -232,6 +232,10 @@ These commands can be typed directly into the Minecraft chat.
           /runscript hello.js           -- same, extension is optional
           /rs build_house               -- short alias
           /runscript Steve/castle       -- runs Steve's castle.js
+          /runscript tower 20 GLASS     -- passes "20" and "GLASS" to the script
+
+      Everything after the script name reaches the script as the list args
+      (see "Script parameters" in section 2).
 
       Shared scripts are in:   plugins/jsmn/scripts/
       Your scripts are in:     plugins/jsmn/scripts/<YourName>/
@@ -395,6 +399,19 @@ You can define your own functions:
     greet("Steve");
     greet("Alex");
 
+-- Script parameters --
+
+Everything you type after the script name arrives in the list args, as text:
+
+    /runscript tower 20 GLASS
+
+    // tower.js
+    var hoehe    = Number(args[0] || 10);   // "20" -> 20, default 10
+    var material = args[1] || "STONE";      // "GLASS", default STONE
+    drone.box(material, 3, hoehe, 3);
+
+args.length tells you how many parameters were given.
+
 
 ================================================================================
   3. THE player OBJECT
@@ -516,6 +533,16 @@ All drone methods return the drone itself, so you can chain calls together:
 
       Beispiel:
           drone.flowerMeadow(20, 15);
+
+  drone.sign(line1)
+  drone.sign(line1, line2, line3, line4)
+
+      Haengt ein Wandschild mit bis zu vier Zeilen Text an den Block vor der
+      Drone. Der Text zeigt zur Drone hin. So stellt man die Drone also vor
+      eine Wand, mit Blick auf die Wand.
+
+      Beispiel:
+          drone.back(1).sign("Willkommen", "im Turm", "", "Etage 1");
 
 
       Examples:
@@ -908,6 +935,18 @@ Copy these into the scripts folder and run them with /runscript.
     // Based on Twintower23.js by UmaruDoma:
     // https://github.com/UmaruDoma/Scriptcraft
     /runscript twintower
+
+-- twintowerXL.js --
+
+    // The big version of the twin tower, after the original WTC 1 plans
+    // (1.5 blocks = 1 metre): six basements, a lobby with reception desk,
+    // gallery and floor directory, office floors, sky lobbies, mechanical
+    // floors, the restaurant at the top, working elevators, and an
+    // observation deck or an antenna on the roof.
+    // Stand on the block that marks the centre of the tower.
+    // See scripts/twintowerXL.md for the details.
+    /runscript twintowerXL            -- observation deck on the roof
+    /runscript twintowerXL false      -- antenna on the roof
 
 -- checkerboard.js --
 

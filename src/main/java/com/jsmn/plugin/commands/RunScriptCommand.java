@@ -21,11 +21,11 @@ public class RunScriptCommand implements CommandExecutor, TabCompleter {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length < 1) {
-            sender.sendMessage("§eUsage: /runscript <filename>  or  /runscript <player>/<filename>");
+            sender.sendMessage("§eUsage: /runscript <filename> [arguments...]  or  /runscript <player>/<filename> [arguments...]");
             return true;
         }
 
-        scriptManager.runScript(args[0], sender);
+        scriptManager.runScript(args[0], sender, java.util.Arrays.copyOfRange(args, 1, args.length));
         return true;
     }
 

@@ -82,6 +82,15 @@ public class ScriptManager {
     }
 
     public void runScript(String path, CommandSender sender) {
+        runScript(path, sender, new String[0]);
+    }
+
+    /**
+     * Run a script. Everything typed after the script name reaches the script
+     * as the JavaScript array {@code args}, e.g. "/runscript tower false 20"
+     * gives args = ["false", "20"].
+     */
+    public void runScript(String path, CommandSender sender, String[] scriptArgs) {
         if (engine == null) {
             sender.sendMessage("§cScript engine failed to initialise. The server needs a full restart.");
             return;
@@ -102,6 +111,9 @@ public class ScriptManager {
             Value bindings = context.getBindings("js");
             Object api = (sender instanceof Player p) ? new PlayerAPI(p) : new ConsoleAPI(sender);
             bindings.putMember("player", api);
+            Value array = context.eval("js", "[]");
+            for (String arg : scriptArgs) array.invokeMember("push", arg);
+            bindings.putMember("args", array);
 
             if (sender instanceof Player p) {
                 DroneAPI drone = new DroneAPI(p);

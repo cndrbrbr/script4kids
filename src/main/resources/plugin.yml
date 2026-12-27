@@ -8,7 +8,7 @@ author: jsmn
 commands:
   runscript:
     description: Run a JavaScript file from the scripts folder. The script can use the 'player' object (sendMessage, getName, getX/Y/Z, getHealth) and the 'drone' object to place blocks (box, sphere, maze, castle, rainbow) and move around the world.
-    usage: /<command> <filename>
+    usage: /<command> <filename> [arguments...]
     aliases: [rs]
     permission: jsmn.runscript
     permission-message: You do not have permission to run scripts.
