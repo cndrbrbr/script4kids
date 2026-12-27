@@ -301,6 +301,64 @@ public class DroneAPI {
         return this;
     }
 
+    // ── Flower meadow ─────────────────────────────────────────────────────────
+
+    /**
+     * Flowers bees can pollinate. No wither rose: it would hurt the animals.
+     * Names are looked up at runtime, so a flower missing on an older
+     * Minecraft version is just left out instead of breaking the build.
+     */
+    private static final String[] MEADOW_FLOWERS = {
+        "DANDELION", "POPPY", "BLUE_ORCHID", "ALLIUM", "AZURE_BLUET",
+        "RED_TULIP", "ORANGE_TULIP", "WHITE_TULIP", "PINK_TULIP",
+        "OXEYE_DAISY", "CORNFLOWER", "LILY_OF_THE_VALLEY"
+    };
+
+    /** Share of the meadow that gets a flower; the rest gets short grass. */
+    private static final double MEADOW_FLOWER_SHARE = 0.6;
+
+    /** Largest allowed side length, so a typo cannot freeze the server. */
+    private static final int MEADOW_MAX_SIDE = 128;
+
+    /**
+     * Plant a meadow of mixed flowers and short grass, width × depth blocks,
+     * starting at the drone position (width to the right, depth forward).
+     * The ground one block below becomes grass: bees collect pollen from the
+     * flowers, and sheep eat the grass to grow their wool back.
+     */
+    @HostAccess.Export
+    public DroneAPI flowerMeadow(int width, int depth) {
+        if (width < 1 || depth < 1) return this;
+        width = Math.min(width, MEADOW_MAX_SIDE);
+        depth = Math.min(depth, MEADOW_MAX_SIDE);
+
+        List<Material> flowers = new ArrayList<>();
+        for (String name : MEADOW_FLOWERS) {
+            Material m = Material.matchMaterial(name);
+            if (m != null) flowers.add(m);
+        }
+        Material grass = Material.matchMaterial("SHORT_GRASS");   // 1.20.3+
+        if (grass == null) grass = Material.matchMaterial("GRASS"); // older name
+
+        java.util.Random random = new java.util.Random();
+        int[] v = DIR_VECTORS[dir];
+        for (int dd = 0; dd < depth; dd++) {
+            for (int dw = 0; dw < width; dw++) {
+                int bx = x + v[0] * dd + v[2] * dw;
+                int bz = z + v[1] * dd + v[3] * dw;
+                world.getBlockAt(bx, y - 1, bz).setType(Material.GRASS_BLOCK, false);
+
+                Material plant = (random.nextDouble() < MEADOW_FLOWER_SHARE || grass == null)
+                    ? flowers.get(random.nextInt(flowers.size()))
+                    : grass;
+                // No physics: otherwise a plant can pop off before its
+                // neighbours' ground has been turned into grass.
+                world.getBlockAt(bx, y, bz).setType(plant, false);
+            }
+        }
+        return this;
+    }
+
     // ── Maze ─────────────────────────────────────────────────────────────────
 
     /**
